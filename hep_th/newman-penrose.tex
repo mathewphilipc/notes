@@ -1,0 +1,105 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage{graphicx}           % Graphics package
+\usepackage{amsmath} 
+\usepackage{mathrsfs}
+\usepackage[colorlinks=true]{hyperref} 
+\usepackage{color}
+\usepackage{amsfonts}
+\usepackage[textheight=9in, textwidth=7.5in, letterpaper]{geometry}
+\usepackage[makeroom]{cancel}
+\usepackage{cite}
+\usepackage{sectsty}
+\usepackage{empheq}
+\usepackage{appendix}
+\usepackage{enumerate} 
+\usepackage{simpler-wick}
+\usepackage{amssymb}
+
+\sectionfont{\fontsize{12}{12}\selectfont}
+\subsectionfont{\fontsize{12}{12}\selectfont}
+
+\newcommand*\widefbox[1]{\fbox{\hspace{2em}#1\hspace{2em}}}
+\newcommand{\LP}{\left(}
+\newcommand{\RP}{\right)}
+\newcommand{\mc}[1]{\mathcal{#1}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\partial}
+\newcommand{\KET}[1]{\left| #1 \right\rangle }
+\newcommand{\BRA}[1]{\left\langle #1 \right| }
+\newcommand{\IP}[2]{\left\langle #1 \middle| #2 \right\rangle}
+\newcommand{\PA}[2]{\frac{\partial #1}{\partial #2}}
+
+
+
+%%%%%%%%%%%%%%%%---------------------MOST USEFUL COMMAND EVER---------------------%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\fixme}[1]{{\bf {\color{red}[#1]}}}
+\newcommand{\draftmode}{\usepackage[notref,notcite]{showkeys}}
+\providecommand*\showkeyslabelformat[1]{\normalfont\sffamily\footnotesize#1}
+
+%%%%%%%%%%%%%%%
+
+
+\setcounter{tocdepth}{4}
+\setcounter{secnumdepth}{4}
+
+\begin{document}
+
+\title{Newman-Penrose}
+
+\author{Mathew Calkins}
+
+\date{\today}
+
+ 
+\maketitle
+
+\abstract{Extremely rough notes on the Newman-Penrose formalism, mostly following \cite{Geiller:2024bgf, Newman:1961qr, Geroch:1973am}. The goal here is to explain just enough material needed to understand \cite{Geiller:2024bgf}. Maybe these will turn into something coherent, maybe not!}
+
+\tableofcontents
+
+
+
+
+\section{Null tetrads}
+
+The Newman-Penrose (NP) formalism \cite{Newman:1961qr, Geroch:1973am} studies general relativity 3+1-dimensional spacetimes by working in a null tetrad, \textit{i.e.}, a local frame field \begin{equation}
+\LP e_0, e_1, e_2, e_3\RP = (\ell, n, m, \bar{m})
+\end{equation}
+with $m, \bar{m}$ related by complex conjugation, having inner products \begin{equation}
+\ell \cdot n  = -  m \cdot \bar{m} = -1
+\end{equation}
+with all other inner products vanishing. In particular, each element of the tetrad is null. \begin{equation}
+\ell \cdot \ell = n \cdot n = m \cdot m = \bar{m} \cdot \bar{m}.
+\end{equation}
+Such a tetrad is often chose so that the spin coefficients \begin{equation}
+\gamma_{ijk} = e_j \cdot \LP \nabla_{e_k} e_i \RP = e_j^\mu e_k^\nu \nabla_\nu e_{ \mu}
+\end{equation}
+take convenient values. \cite{Geiller:2024bgf} builds an appropriate tetrad by starting from the candidate basis \begin{equation}
+\begin{aligned}
+\tilde{\ell} & = \D_r, \\
+\tilde{n} & = e^{- 2B} \LP \D_u + \frac{V}{2r} \D_r + U^a \D_a \RP, \\
+\tilde{m} & = \sqrt{\frac{\gamma_{\theta \theta}}{2 \gamma}} \LP \frac{\sqrt{\gamma} + i \gamma_{\theta \phi}}{\gamma_{\theta \theta}} \D_\theta - i \D_\phi \RP
+\end{aligned}
+\end{equation}
+where $(\theta, \phi)$ are standard round coordinates on $S^2$ up to a Weyl transformation, then rescaling as \begin{equation}
+\ell = e^{\theta_1} \tilde{\ell}, \quad n = e^{- \theta_1} \tilde{n}, \quad m = e^{i \theta_2} \tilde{m}
+\end{equation}
+with $\theta_1, \theta_2$ chosen so that the particular spin coefficients \begin{equation}
+\kappa = \gamma_{131}, \quad \epsilon = \frac{\gamma_{121} - \gamma_{341}}{2}, \quad \pi = \gamma_{421}
+\end{equation}
+all vanish, while \begin{equation}
+\rho = \gamma_{134}
+\end{equation}
+is purely real. TODO: Why are these natural conditions to tune?
+
+
+
+\bibliography{bibfile}
+\bibliographystyle{utphys}
+
+\end{document}
+
+
