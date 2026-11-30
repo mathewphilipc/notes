@@ -1,0 +1,107 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage{graphicx}           % Graphics package
+\usepackage{amsmath} 
+\usepackage{mathrsfs}
+\usepackage[colorlinks=true]{hyperref} 
+\usepackage{color}
+\usepackage{amsfonts}
+\usepackage[textheight=9in, textwidth=7.5in, letterpaper]{geometry}
+\usepackage[makeroom]{cancel}
+\usepackage{cite}
+\usepackage{sectsty}
+\usepackage{empheq}
+\usepackage{appendix}
+\usepackage{enumerate} 
+\usepackage{simpler-wick}
+\usepackage{amssymb}
+
+\sectionfont{\fontsize{12}{12}\selectfont}
+\subsectionfont{\fontsize{12}{12}\selectfont}
+
+\newcommand*\widefbox[1]{\fbox{\hspace{2em}#1\hspace{2em}}}
+\newcommand{\LP}{\left(}
+\newcommand{\RP}{\right)}
+\newcommand{\mc}[1]{\mathcal{#1}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\partial}
+\newcommand{\KET}[1]{\left| #1 \right\rangle }
+\newcommand{\BRA}[1]{\left\langle #1 \right| }
+\newcommand{\IP}[2]{\left\langle #1 \middle| #2 \right\rangle}
+\newcommand{\PA}[2]{\frac{\partial #1}{\partial #2}}
+
+
+
+%%%%%%%%%%%%%%%%---------------------MOST USEFUL COMMAND EVER---------------------%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\fixme}[1]{{\bf {\color{red}[#1]}}}
+\newcommand{\draftmode}{\usepackage[notref,notcite]{showkeys}}
+\providecommand*\showkeyslabelformat[1]{\normalfont\sffamily\footnotesize#1}
+
+%%%%%%%%%%%%%%%
+
+
+\setcounter{tocdepth}{4}
+\setcounter{secnumdepth}{4}
+
+\begin{document}
+
+\title{Black Holes as Mirrors}
+
+\author{Mathew Calkins}
+
+\date{\today}
+
+ 
+\maketitle
+
+\abstract{Extremely rough notes \textit{Black holes as mirrors: Quantum information in random subsystems} \cite{Hayden:2007cs}.}
+
+\tableofcontents
+
+
+
+
+\section{A Classical Randomizer}
+We begin with a classical toy model. Alice has an $n$-bit string \begin{equation}
+A = (a_1, \ldots, a_n) \in \Z_2^n
+\end{equation}
+which she wishes to keep private, and therefore throws it into a black hole. Bob is an expert on cryptography and black holes. He knows the initial state of the black hole, stored as a $(k-n)$-bit string \begin{equation}
+B = (b_1, \ldots, b_{n-k} ) \in \Z_2^{k-n}, \quad k \gg n.
+\end{equation}
+After Alice throws in her information, the black hole responds by adjoining the two strings \begin{equation}
+A, B \mapsto A \oplus B \equiv (a_1, \ldots, a_n, b_1, \ldots, b_{n-k}) \in \Z_2^n
+\end{equation}
+then scrambling then by applying some invertible map on the space of length-$n$ bit strings \begin{equation}
+A \oplus B \mapsto F(A \oplus B) \equiv C \equiv (c_1, \ldots, c_n), \quad F \in \mbox{Auto}\LP \Z_2^n \RP.
+\end{equation}
+Bob, as a black hole expert, knows this map. We assume this scrambling process happens instantaneously, at least compared to the timescale of black hole evaporation. Finally, the black hole gradually evaporates, radiating away this processed information for Bob to read off. That this happens gradually is physically reasonable, as semiclassical arguments tell us the evaporation time $T_{\mbox{\tiny{evap}}}$ for a black hole of mass $M$ scales like \begin{equation}
+T_{\mbox{\tiny{evap}}} \propto M^3.
+\end{equation}
+Thus we have our adversarial problem: how long does it take - or more precisely, how many processed bits must be read - in order for Bob to decrypt Alice's message which reasonably high certainty? The answer is, surprising, not very long. From Bob's POV, the black hole is slowly outputting some particular string of length $n$ out of $2^k$ possible such strings, so roughly speaking Bob only need to extract $k$ bits of information from the radiation. More precisely, call the set of possible final strings \begin{equation}
+S_{\mbox{\tiny{final}}} = \{ F (A \oplus B') \ | \ B' \in \Z_2^k \} \implies \left| S_{\mbox{\tiny{final}}} \right| = 2^k.
+\end{equation}
+Suppose Bob has read the first $s$ bits and has identified some $C_{\mbox{\tiny{guess}}} \in S_{\mbox{\tiny{final}}}$ which matches those bits. What is the probability this guess is wrong? Interpreting `probability' as being taken w.r.t. the uniform measure on scrambling functions $F$, the probability that any one other string in $S_{\mbox{\tiny{final}}}$ agrees with the first $s$ bits of $C_{\mbox{\tiny{guess}}}$ is $2^{-s}$, and there are $2^k - 1$. So the probability that there is any ambiguity after reading off the first $s$ bits is\footnote{\cite{Hayden:2007cs} calls that the failure probability, but that's not exactly what we're measuring.} \begin{equation}
+\begin{aligned}
+P_{\mbox{\tiny{ambig}}} & \equiv \mbox{Prob}(\mbox{$A$ still ambiguous after decoding $s$ bits}) \\
+& = 1 - \mbox{Prob}\LP \mbox{all other possibilities disagree with $C_{\mbox{\tiny{guess}}}$'s first $s$ bits} \RP \\
+& = 1 - \LP 1 - 2^{-s} \RP^{2^k - 1} \\
+& < 1 - \LP 1 - 2^{-s} \RP^{2^k} \\
+& < 2^{c} \quad \LP c \equiv s - k \RP.
+\end{aligned}
+\end{equation}
+Since Bob can only be wrong if there is ambiguity in the first place, it is therefore also true that \begin{equation}
+P_{\mbox{\tiny{fail}}} < 2^c
+\end{equation}
+as \cite{Hayden:2007cs} writes. In practice, this means that if Bob reads the first $n + c$ bits of radiation, he can correctly decode Alice's message with probability decaying like $2^{-s}$.
+
+
+
+
+\bibliography{bibfile}
+\bibliographystyle{utphys}
+
+\end{document}
+
+
