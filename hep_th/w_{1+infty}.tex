@@ -80,23 +80,32 @@ ds^2 & = - du^2 - 2 du dr + 2 r^2 \gamma_{z \bar{z}} dz d \bar{z} \\
 If we rewrite the tranverse / angular coordinates $(z, \bar{z})$ as $(x^A)$, we have equivalently  \begin{equation}
 \begin{aligned}
 ds^2 & = \LP - 1 + \frac{ 2m_B(u, z, \bar{z})}{r} + \mc{O} \LP \frac{1}{r^2} \RP \RP du^2 - 2 \LP 1 + \mc{O} \LP \frac{1}{r^2} \RP \RP du dr \\
-& \quad + \LP r^2 q_{AB}(u, x) + r C_{AB}(u, x) + \mc{O} (1) \RP dx^A dx^B \\
+& \quad + \LP r^2 \gamma_{AB}(u, x) + r C_{AB}(u, x) + \mc{O} (1) \RP dx^A dx^B \\
 & \quad -2 \LP U_z(u, z, \bar{z}) + \mc{O} \LP \frac{1}{r} \RP \RP du dz + \mbox{c.c.}
 \end{aligned}
 \end{equation}
 Here $q_{AB}$ is the leading-order transverse metric \begin{equation}
-2 r^2 \gamma_{z \bar{z}} dz d \bar{z} = q_{AB} dx^A dx^B
+2 r^2 \gamma_{z \bar{z}} dz d \bar{z} = \gamma_{AB} dx^A dx^B
 \end{equation}
 and the areal distance condition forces the shear $C_{AB}$ to be traceless w.r.t. this metric\footnote{Plus an infinite tower of additional conditions at subleading order in $r$} \begin{equation}
 q_{AB} C^{AB} = 0 
 \end{equation}
-which is exactly why we have no $C_{z \bar{z}}$ terms. Observe that this is very nearly the statement that the components of the metric are the flat-space Bondi components plus the most general polynomial decay; the only strengthenings are the traceless shear condition coming from the areal distance gauge choice, plus the slightly strong fall-off on $g_{ur}$ which turns out to come from insting on finite energy flux\footnote{Is this the right observable?} through future null infinity $\mc{I}^+$. In fact we will need to make further restrictions, namely \begin{equation}
+which is exactly why we have no $C_{z \bar{z}}$ terms. Observe that this is very nearly the statement that the components of the metric are the flat-space Bondi components plus the most general polynomial decay; the only strengthenings are the traceless shear condition coming from the areal distance gauge choice, plus the slightly strong fall-off on $g_{ur}$ which turns out to come from insting on finite energy flux\footnote{Is this the right observable?} through future null infinity $\mc{I}^+$. In fact we will need to make further restrictions, namely \begin{equation}\label{udz}
 U_z = - \frac{1}{2} D^z C_{zz}
 \end{equation}
 and the conjugated equation. These come from insisting that the Weyl tensor decay sufficiently quickly near $\mc{I}^+$, which is necessary for a conformal compactification. In fact this condition give a tower of additional constraints at further subleading order in $r$, but we won't need to examine those for this work.\\
 \\
 \
-The above discussion has a few subtle quantifiers, so we phrase our phase space of interest carefully. First, we assume we have some reasonable formal definition of future null infinity $\mc{I}^+$, which should roughly be ``where null rays eventually end up, if they don't hit a singularity or get trapped first." We assume that $\mc{I}^+ \simeq S^2 \times \R$, as is the case for flat Minkowski. A spacetime is then asymptotically flat if there exist Bondi-gauge coordinates $(u,r,z, \bar{z})$ near $\mc{I}^+$ such that the the metric falls off as described above\footnote{Plus further constraints at subleading orders which, again, we won't need here.}, plus a corresponding set of coordinates near past null infinity $\mc{I}^-$ with the analogous properties. Our phase space is exactly the set of asymptotically flat spacetimes in 3+1 dimensions. 
+The above discussion has a few subtle quantifiers, so we phrase our phase space of interest carefully. First, we assume we have some reasonable formal definition of future null infinity $\mc{I}^+$, which should roughly be ``where null rays eventually end up, if they don't hit a singularity or get trapped first." We assume that $\mc{I}^+ \simeq S^2 \times \R$, as is the case for flat Minkowski. A spacetime is then asymptotically flat if there exist Bondi-gauge coordinates $(u,r,z, \bar{z})$ near $\mc{I}^+$ such that the the metric falls off as described above\footnote{Plus further constraints at subleading orders which, again, we won't need here.}, plus a corresponding set of coordinates near past null infinity $\mc{I}^-$ with the analogous properties. Our phase space is exactly the set of asymptotically flat spacetimes in 3+1 dimensions. \\
+\\
+\
+Another interesting caveat is that some perfectly reasonable spacetimes may not have these fall-offs. For example, suppose our system at late times consists of a system of massive particles, all with high enough kinetic energy to avoid forming bound states. In coordinates $(U, V, x^A)$ it turns out that we need decay \begin{equation}
+R_{\mu UVU} \in \mc{O} \LP \frac{1}{r^4} \RP
+\end{equation}
+but our system instead has \begin{equation}
+R_{\mu UVU} \in \mc{O} \LP \frac{\log(r)}{r^4} \RP.
+\end{equation}
+This decay is just barely too slow, and it appears for the simplest possible nonempty configuration of matter imaginable. Work continues to this day \cite{Fuentealba:2026txc} on extending this analysis to other plausible phase spaces. For this particular problematic scenario, we note that the problem is essentially that the interaction potential has a rather slow Coulomb-style $1/r$. The problem disappears in dimensions higher than $3+1$, where Coulomb-style interactions drop off faster.
 
 
 \subsection{Supertranslations}
@@ -216,13 +225,14 @@ It turns out that $N_{zz}$ can be any function, constrained at most to decay fas
 Given $N_{zz}$, $C_{zz}$ is determined  up to an integration constant which we freely take to live at $\mc{I}^+_-$, the asymptotic past of $\mc{I}^-$. We have already argued that vanishing curvature forces $C_{zz}$ to be exact in the sense that \begin{equation}
 C_{zz} = - 2 D_z^2 C
 \end{equation}
-so the only Cauchy data living in $C_{zz}$ not already present in $N_zz$ is the scalar $C(z, \bar{z})|_{\mc{I}^+_-}$. Finally, the Bondi mass $m_B(u, z, \bar{z})$ turns out to be almost completely constrained by the Einstein equations. In particular, the $uu$ component of the Einstein equations can be expanding in powers of $r$, yielding at leading order\footnote{This is reasonably notation; the object is exactly the density outgoing flux of energy through $\mc{I}^+$ per solid angle and per retarded time.} \begin{equation}
+so the only Cauchy data living in $C_{zz}$ not already present in $N_zz$ is the scalar $C(z, \bar{z})|_{\mc{I}^+_-}$. Finally, the Bondi mass $m_B(u, z, \bar{z})$ turns out to be almost completely constrained by the Einstein equations. In particular, the $uu$ component of the Einstein equations can be expanding in powers of $r$, yielding at leading order\footnote{This is reasonable notation; the object is exactly the density outgoing flux of energy through $\mc{I}^+$ per solid angle and per retarded time.} \begin{equation}\label{dumbconstraint}
 \D_u m_B = \frac{1}{4} \left[ D_z^2 N^{zz} + D_{\bar{z}}^2 N^{\bar{z} \bar{z}} \right] - \tau_{uu}, \quad \tau_{uu} \equiv \frac{1}{4} N_{zz} N^{zz} + 4 \pi G \lim_{r \to \infty} \left[ r^2 T_{uu} ^M \right].
 \end{equation} 
 So given $N_{zz}$, its conjugate, and a known distribution of matter, $m_B$ is determined up to an integration constant which we again take WLOG to be the values at $u = - \infty$. In short, we have \begin{equation}
 (\mbox{leading Cauchy data}) = \left\{ N_{zz}(u, z, \bar{z}), C(z, \bar{z})|_{\mc{I}^+_-}, m_B(z, \bar{z})|_{\mc{I}^+_-} \right\}.
 \end{equation}
 If we go to subleading order we get an infinite tower of further independent data, even after solving for the constraints implies by the Einstein equations. This is treated systematically by \cite{Barnich:2010eb} and more recently by \cite{Geiller:2024bgf}.
+
 
 
 
@@ -242,9 +252,69 @@ and that this is likely the only Lorentz- and CPT-invariant choice.
 
 
 
+\section{Canonical Analysis}
+
+\subsection{Brackets on Radiative Modes}
+Here we fill in the details of our canonical analysis. We start from the radiative data, \textit{i.e.}, $N_{zz}$ and its conjugate. It was found \cite{Ashtekar:1981bq} that these have Dirac bracket \begin{equation}
+\left\{ N_{\bar{z} \bar{z}} (u, z, \bar{z}), N_{ww} (u', w, \bar{w}) \right\} = - 16 \pi G \D_u \delta(u - u') \delta^2(z - w) \gamma_{z \bar{z}}
+\end{equation}
+where our Dirac delta is normalized such that \begin{equation}
+\int d^2 z F(z, \bar{z}) \delta^2(z - w) = F(w, \bar{w})
+\end{equation}
+hence after complex conjugation \begin{equation}
+\left\{ N_{zz} (u, z, \bar{z}), N_{\bar{w} \bar{w}} (u', w, \bar{w}) \right\} = - 16 \pi G \D_u \delta(u - u') \delta^2(z - w) \gamma_{z \bar{z}}
+\end{equation}
+with all other terms vanishing, so in particular \begin{equation}
+\left\{ N_{zz}, N_{ww} \right\} = \left\{ N_{\bar{z} \bar{z}}, N_{\bar{w} \bar{w}} \right\} = 0
+\end{equation}
+and that \cite{Barnich:2009se} the generator of supertranslations on these modes is \begin{equation}
+T^+(f) = \frac{1}{4 \pi G} \int_{\mc{I}^+_-} d^2 z \gamma_{z \bar{z}} f m_B.
+\end{equation}
+We won't derive this from scratch, but can check directly that it gives the correct variation. First, from the constraint \eqref{dumbconstraint} in the absense of matter (TODO: why is this best thought of as a constraint rather than a dynamical equation of motion? It has $u$ derivatives) and the CK condition \begin{equation}
+m_B |_{\mc{I}^+_+} = 0
+\end{equation}
+we can rewrite \begin{equation}
+\begin{aligned}
+T^+(f) & = \frac{1}{4 \pi G} \int_{S^2} d^2 z \gamma_{z \bar{z}} f(z, \bar{z}) m_B(u = - \infty, z, \bar{z}) \\
+& = - \frac{1}{4 \pi G} \int_{S^2} d^2 z \gamma_{z \bar{z}} f(z, \bar{z}) \int_{-\infty}^\infty du \D_u m_B(u, z, \bar{z}) \\
+& = \frac{1}{16 \pi G} \int_{S^2} d^2 z \gamma_{z \bar{z}} f \int_{-\infty}^\infty du \left[ N_{zz} N^{zz} - D_z^2 N^{zz} - D_{\bar{z}}^2 N^{\bar{z} \bar{z}}  \right].
+\end{aligned}
+\end{equation}
+Further applying the constraint \eqref{udz} gives \begin{equation}
+\begin{aligned}
+T^+(f) & = \frac{1}{16 \pi G} \int_{S^2} d^2 z \gamma_{z \bar{z}} f \int_{-\infty}^\infty du \left[ N_{zz} N^{zz} - \D_u \LP D_z^2 N^{zz} +  D_{\bar{z}}^2 C^{\bar{z} \bar{z}} \RP \right] \\
+& = \frac{1}{16 \pi G} \int_{S^2} d^2 z \gamma_{z \bar{z}} f \int_{-\infty}^\infty du \left[ N_{zz} N^{zz} + 2 \D_u \LP D_z U^z +  D_{\bar{z}} U^{ \bar{z}} \RP \right] \\
+& = \frac{1}{16 \pi G} \int_{S^2} d^2 z  f \int_{-\infty}^\infty du \left[ \gamma_{z \bar{z}} N_{zz} N^{zz} + 2 \D_u \LP D_z U_{\bar{z}} +  D_{\bar{z}} U_z \RP \right].
+\end{aligned}
+\end{equation}
+In our conventions, the metric connection along $S^2$ has nonzero components \begin{equation}
+\Gamma^z_{zz} = - \frac{2 \bar{z}}{1 + z \bar{z}}, \quad \Gamma^{\bar{z}}_{\bar{z} \bar{z}} = \overline{\Gamma^z_{zz}}
+\end{equation}
+so the $DU$ terms simplify slightly as \begin{equation}
+D_z U_{\bar{z}} = \D_z U_{\bar{z}} - \Gamma^{A}_{z \bar{z}} U_A = \D_z U_{\bar{z}}
+\end{equation}
+and likewise for the conjugate, and we have finally \begin{equation}
+T^+(f) = \frac{1}{16 \pi G} \int_{S^2} d^2 z  \int_{-\infty}^\infty du \left[ \gamma_{z \bar{z}} N_{zz} N^{zz} + 2 \D_u \LP \D_z U_{\bar{z}} +  \D_{\bar{z}} U_z \RP \right].
+\end{equation}
+The first term here has bracket against $N_{zz}$ \begin{equation}
+\begin{aligned}
+& \left\{\gamma NN \mbox{ term}, N_{zz}(u, z, \bar{z}) \right\} \\
+& = \frac{1}{16 \pi G} \int_{S^2} d^2 w  f(w, \bar{w}) \int_{-\infty}^\infty du'  \gamma_{w \bar{w}} \left\{ N_{zz}(u, z, \bar{z}),  N_{ww}(u', w, \bar{w}) N^{ww}(u', w, \bar{w}) \right\} \\
+& = \frac{1}{16 \pi G} \int_{S^2} d^2 w  f(w, \bar{w}) \int_{-\infty}^\infty du'  \gamma_{w \bar{w}} N_{ww}(u', w, \bar{w}) \left\{ N_{zz}(u, z, \bar{z}),   N^{ww}(u', w, \bar{w}) \right\} \\
+& = \frac{1}{16 \pi G} \int_{S^2} d^2 w  f(w, \bar{w}) \int_{-\infty}^\infty du'  \gamma^{w \bar{w}} N_{ww}(u', w, \bar{w}) \LP  - 16 \pi G \D_u \delta(u - u') \delta^2(z - w) \gamma_{z \bar{z}} \RP \\
+& = - \int_{S^2} d^2 w  f(w, \bar{w}) \delta^2(z - w) \gamma_{z \bar{z}} \gamma^{w \bar{w}} \int_{-\infty}^\infty du'   N_{ww}(u', w, \bar{w}) \D_u \delta(u - u') \\
+& = \gamma_{z \bar{z}} \int_{S^2} d^2 w  f(w, \bar{w}) \delta^2(z - w)  \gamma^{w \bar{w}} \D_u N_{ww}(u, w, \bar{w}) \\
+& =  f(z, \bar{z}) \D_u N_{zz}(u, z, \bar{z}) 
+\end{aligned}
+\end{equation}
 
 
-`\section{Charges, Currents, and Holography}
+
+
+ 
+
+
+\section{Charges, Currents, and Holography}
 
 \subsection{Conserved Charges}
 \cite{Strominger:2017zoo} claims that the charge generating supertranslations is \begin{equation}
@@ -274,8 +344,6 @@ This is a very surprising result! It looks almost like conservation of energy (r
 \\
 \
 So the idea is that totally energy across all of $S^2$ (equivalently, the integral above for constant $f$) is conserved no matter whether we include the soft contributions (whose contribution vanishes after integration), but we get stronger $S^2$-local conservation if we do our accounting more carefully.
-
-
 
 
 \subsection{Soft Gravitons}
@@ -345,9 +413,7 @@ with polarization tensors given as the exterior product \begin{equation}
 and let the algebra dust settle, then our expression above becomes exactly \begin{equation}
 \BRA{\mbox{ out}} : P_z(z, \bar{z}) S: \KET{\mbox{in}} = \LP \sum_k \frac{E^{\mbox{\tiny{in}}}_k }{z - z^{\mbox{\tiny{in}}}_k} - \sum_k \frac{E^{\mbox{\tiny{out}}}_k}{z - z^{\mbox{\tiny{out}}}_k} \RP \BRA{\mbox{out}} S \KET{\mbox{in}}
 \end{equation}
-
-
-
+ 
 
 
 \section{$w_{1 + \infty}$ and the Celestial Sphere}
