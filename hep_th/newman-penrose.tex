@@ -66,34 +66,45 @@
 \section{Null tetrads}
 
 The Newman-Penrose (NP) formalism \cite{Newman:1961qr, Geroch:1973am} studies general relativity 3+1-dimensional spacetimes by working in a null tetrad, \textit{i.e.}, a local frame field \begin{equation}
-\LP e_0, e_1, e_2, e_3\RP = (\ell, n, m, \bar{m})
+\LP e_1, e_2, e_3, e_4 \RP = (\ell, n, m, \bar{m})
 \end{equation}
 with $m, \bar{m}$ related by complex conjugation, having inner products \begin{equation}
 \ell \cdot n  = -  m \cdot \bar{m} = -1
 \end{equation}
 with all other inner products vanishing. In particular, each element of the tetrad is null. \begin{equation}
-\ell \cdot \ell = n \cdot n = m \cdot m = \bar{m} \cdot \bar{m}.
+\ell \cdot \ell = n \cdot n = m \cdot m = \bar{m} \cdot \bar{m} = 0.
 \end{equation}
 Such a tetrad is often chose so that the spin coefficients \begin{equation}
-\gamma_{ijk} = e_j \cdot \LP \nabla_{e_k} e_i \RP = e_j^\mu e_k^\nu \nabla_\nu e_{ \mu}
+\gamma_{ijk} = e_j \cdot \LP \nabla_{e_k} e_i \RP = e_j^\mu e_k^\nu \nabla_\nu e_{i \mu} \quad (= - \gamma_{ji k} \mbox{ by metric compatibility})
 \end{equation}
 take convenient values. \cite{Geiller:2024bgf} builds an appropriate tetrad by starting from the candidate basis \begin{equation}
 \begin{aligned}
-\tilde{\ell} & = \D_r, \\
-\tilde{n} & = e^{- 2B} \LP \D_u + \frac{V}{2r} \D_r + U^a \D_a \RP, \\
-\tilde{m} & = \sqrt{\frac{\gamma_{\theta \theta}}{2 \gamma}} \LP \frac{\sqrt{\gamma} + i \gamma_{\theta \phi}}{\gamma_{\theta \theta}} \D_\theta - i \D_\phi \RP
+\ell & = \D_r, \\
+n & = e^{- 2B} \LP \D_u + \frac{V}{2r} \D_r + U^a \D_a \RP, \\
+m & = \sqrt{\frac{\gamma_{\theta \theta}}{2 \gamma}} \LP \frac{\sqrt{\gamma} + i \gamma_{\theta \phi}}{\gamma_{\theta \theta}} \D_\theta - i \D_\phi \RP
 \end{aligned}
 \end{equation}
-where $(\theta, \phi)$ are standard round coordinates on $S^2$ up to a Weyl transformation, then rescaling as \begin{equation}
-\ell = e^{\theta_1} \tilde{\ell}, \quad n = e^{- \theta_1} \tilde{n}, \quad m = e^{i \theta_2} \tilde{m}
+where $(\theta, \phi)$ are coordinates on $S^2$ at fixed Bondi coordinates $(u,r)$, which already have the nice property that \begin{equation}
+\kappa = \gamma_{131} = 0
 \end{equation}
-with $\theta_1, \theta_2$ chosen so that the particular spin coefficients \begin{equation}
-\kappa = \gamma_{131}, \quad \epsilon = \frac{\gamma_{121} - \gamma_{341}}{2}, \quad \pi = \gamma_{421}
+vanishes, while \begin{equation}
+\rho = \gamma_{134} = \bar{\rho}
 \end{equation}
-all vanish, while \begin{equation}
-\rho = \gamma_{134}
+is purely real. \cite{Geiller:2024bgf} then rescales as \begin{equation}
+\ell \mapsto e^{\theta_1} \ell, \quad n \mapsto e^{- \theta_1} n, \quad m \mapsto e^{i \theta_2} m
 \end{equation}
-is purely real. TODO: Why are these natural conditions to tune?
+with $\theta_1, \theta_2$ chosen to enforce the vanishing \begin{equation}
+\epsilon = \frac{\gamma_{121} - \gamma_{341}}{2} = 0
+\end{equation}
+then applies a null rotation about $\ell$ \begin{equation}
+m \mapsto m + a \ell, n \mapsto n + \bar{a} m + a \bar{m} + |a|^2 \ell
+\end{equation}
+with $a$ chosen so that \begin{equation}
+\pi = \gamma_{421} = 0.
+\end{equation}
+
+
+
 
 
 
