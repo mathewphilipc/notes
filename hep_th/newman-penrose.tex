@@ -62,7 +62,6 @@
 
 
 
-
 \section{Null tetrads}
 
 The Newman-Penrose (NP) formalism \cite{Newman:1961qr, Geroch:1973am} studies general relativity 3+1-dimensional spacetimes by working in a null tetrad, \textit{i.e.}, a local frame field \begin{equation}
@@ -102,6 +101,22 @@ m \mapsto m + a \ell, n \mapsto n + \bar{a} m + a \bar{m} + |a|^2 \ell
 with $a$ chosen so that \begin{equation}
 \pi = \gamma_{421} = 0.
 \end{equation}
+
+
+
+
+
+\section{Gauge Freedom}
+The inner products amongst the elements of our tetrad above (though not the spin coefficients, in general) are preserved by local transformations of the form \cite{Geroch:1973am} \begin{equation}\label{tetradrotation}
+\LP \ell, n, m, \bar{m} \RP \mapsto \LP e^\chi \ell, e^{- \chi} n, e^{ i \theta} m, e^{- i \theta} \bar{m} \RP
+\end{equation}
+for $\chi, \theta$ real scalar fields. Though we will think of these transformation as describing a new choice of tetrad with our coordinate system and background geometry held fixed, the same equations are sometimes thought of instead as arising from a local Lorentz transformation preserving each of the given null directions. Under such a transformation, any scalar $\mc{F}$ built by contracting a spacetime tensor $F$ against copies of our tetrad elements will have a definite transformation law. With all Lorentz indices made explicit, a general such scalar has the form \begin{equation}
+\mc{F} = F_{\mu_1 \cdots \mu_{N_\ell} \nu_1 \cdots \nu_{N_n} \rho_1 \cdots \rho_{N_m} \sigma_1 \cdots \sigma_{N_{\bar{m}}}} \ell^{\mu_1} \cdots \ell^{\mu_{N_\ell}} n^{\nu_1} \cdots n^{\nu_{N_n}} m^{\rho_1} \cdots m^{\rho_{N_m}} \bar{m}^{\sigma_1} \cdots \bar{m}^{\sigma_{N_{\bar{m}}}} \equiv \Pi F
+\end{equation} 
+Under the tetrad transformation \eqref{tetradrotation} this scalar transforms as \begin{equation}
+\mc{F} \xmapsto{\chi, \theta} e^{\chi \LP N_\ell - N_n \RP + i \theta \LP N_m - N_{\bar{m}} \RP} \mc{F} \equiv e^{b \chi + i s \theta} \mc{F}
+\end{equation}
+where we suggestively call $b$ and  $s$ the boost weight and spin, respectively. We can this of this local freedom as a gauge freedom, with gauge group isomorphic to the abelian cylinder $\R \times U(1)$, under which scalars like $\mc{F}$ are charged. 
 
 
 
