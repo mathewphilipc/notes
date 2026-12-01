@@ -199,6 +199,10 @@ C \simeq C + \mbox{Ker}(D_z^2)
 But this kernel contains the $\ell = 0, 1$ modes on $S^2$, which are exactly the $f$'s corresponding to rigid bulk translation. So we see that bulk rigid translations does not shift $C$. Should we think of these, too, as large gauge transformations? Or are they only large for $\ell \geq 2$?
 
 
+
+
+
+
 \subsection{Abstract Comments}
 Now some more abstract comments. First, any vector field $\xi$ of the form just discussed may be call a supertranslation, but really we are interested in the bona fide physical symmetries that take us between physically distinguishable states. By this criterion, any two such vector fields $\xi, \xi'$ with the same $f$ but which disagree at lower order in $r$ are the same up to a small gauge transformation; typically when we refer to a ``supertranslation" we really mean such an equivalence class, or equivalently the induced physical symmetry. The supertranslations (or really, the finite transformations induced by exponentiating the vector fields $\xi$) form an abelian group isomorphic to $C^\infty(S^2)$ under addition. \begin{equation}
 (\mbox{supertranslations}) \simeq C^\infty(S^2).
@@ -206,13 +210,16 @@ Now some more abstract comments. First, any vector field $\xi$ of the form just 
 If we drop the requirement that $|\xi|^2 \in \mc{O}(1)$, we get a larger group that now includes \textit{superrotations}, and we call the whole thing BMS$_+$. Recall that the Poincar\'{e} group has the semidirect product structure \begin{equation}
 \mbox{(Poincar\'{e})} \simeq SO(3,1) \rtimes \R^4
 \end{equation}
-where by $\R^4$ we mean the additive group of rigid translations. Given an abstract group isomorphic to Poincar\'{e}, we can uniquely identify the $\R^4$ as the maximal abelian subgroup; this is taken to itself under conjugation by a Lorentz transformation, so there is no ambiguity (physically, any two observers will agree on which transformations are translations). On the other hand, there are many non-canonically-isomorphic copies of $SO(3,1)$, related by conjugation. Equivalently, two observers will agree on which transformations are in $SO(3,1)$ iff they agree on the spacetime origin $p$, as their copy is exactly the group $SO(3,1)_p$ of Poincar\'{e} transformations fixing $p$.\\
+where by $\R^4$ we mean the additive group of rigid translations. Given an abstract group isomorphic to Poincar\'{e}, we can uniquely identify the $\R^4$ as the maximal abelian subgroup; this is taken to itself under conjugation by a Lorentz transformation, so there is no ambiguity (physically, any two observers will agree on which transformations are translations). On the other hand, there are many non-canonically isomorphic copies of $SO(3,1)$, related by conjugation by a translation. Two observers will agree on which transformations are in $SO(3,1)$ iff they agree on the spacetime origin $p$, as their copy is exactly the group $SO(3,1)_p$ of Poincar\'{e} transformations fixing $p$.\\
 \\
 \
 Something similar happens here. BMS$_+$ transformations (that is, BMS transformations performed near $\mc{I}^+$) have the same semidirect product structure, except that the abelian group of translations has been enlarged to include all supertranslations. \begin{equation}
 \mbox{BMS}_+ = (\mbox{Lorentz}) \rtimes (\mbox{supertranslations}) \simeq SO(3,1) \rtimes C^\infty(S^2).
 \end{equation}
-As before, we can uniquely identify the supertranslation subgroup, but there are many distinct subgroups isomorphic to $SO(3,1)$ and no observer-independent way of picking out a canonical one.
+As before, we can uniquely identify the supertranslation subgroup, but there are many distinct subgroups isomorphic to $SO(3,1)$ and no observer-independent way of picking out a canonical one. Where picking out a copy $SO(3,1)$ from within Poincar\'{e} was equivalent to picking a spacetime origin to be held fixed, picking a copy of $SO(3,1)$ from within BMS$_+$ is equivalent to picking a a particular copy of $S^2$ from within $\mc{I}^+ \simeq S^2 \times \R$ (a ``cut") and declaring that to be the cut $u = u_0$, with the copy of $SO(3,1)$ picked out being exactly the set of all transformations that map this cut to itself.
+
+
+
 
 
 \subsection{Cauchy Data}
