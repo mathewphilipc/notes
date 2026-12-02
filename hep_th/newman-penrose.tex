@@ -120,7 +120,69 @@ where we suggestively call $b$ and  $s$ the boost weight and spin, respectively.
 
 
 
-
+\section{Spin-Weighted Derivatives}
+Accordingly, we now set out to construct a gauge-covariant derivative. Under a transformation \begin{equation}
+\mc{F} \mapsto e^{b \chi + i s \theta} \mc{F} \equiv \mc{F}'
+\end{equation}
+the standard covariant derivative of the spacetime scalar $\mc{F}$ transforms as \begin{equation}
+\begin{aligned}
+\nabla_\mu \mc{F} & = \D_\mu \mc{F} \\
+& \mapsto \D_\mu \LP e^{b \chi + i s \theta} \mc{F} \RP \\
+& = e^{b \chi + i s \theta} \LP b \D_\mu \chi + i s \D_\mu \theta + \D_\mu \RP \mc{F}.
+\end{aligned}
+\end{equation}
+This tells us that $\nabla_\mu \mc{F}$ is not gauge-covariant, but also constrains what connection terms we must add to fix the problem; we will pick the natural choice induced by the Levi-Civita connection. We define 1-forms 
+\begin{equation}
+B_\mu \equiv - n_\nu \nabla_\mu \ell^\nu, \quad \omega_\mu \equiv \bar{m}_\nu \nabla_\mu m^\nu
+\end{equation}
+and notice that these transform under a change of tetrad as \begin{equation}
+B_\mu \xmapsto{\chi, \theta} - \LP e^{- \chi} n_\nu \RP \nabla_\mu \LP e^{\chi} \ell^\nu \RP = B_\mu + \D_\mu \chi
+\end{equation}
+and \begin{equation}
+\omega_\mu \xmapsto{\chi, \theta} \LP e^{- i \theta} \bar{m}_\nu \RP \nabla_\mu \LP e^{i \theta} m^\nu \RP = \omega_\mu + i \D_\mu \theta
+\end{equation}
+These are exactly the required correction terms, so we can define a gauge-covariant derivative \begin{equation}
+\mathscr{D}_\mu \mc{F} \equiv \LP \D_\mu - b B_\mu - s \omega_\mu \RP \mc{F}
+\end{equation}
+which transforms as \begin{equation}
+\mathscr{D}_\mu \mc{F} \xmapsto{\chi, \theta} e^{b \chi + i s \theta} \mathscr{D}_\mu \mc{F}
+\end{equation}
+as desired. We will be particularly interested in taking gauge-covariant derivatives along $m, \bar{m}$; we therefore define the bulk Geroch-Held-Penrose (GHP) derivative \begin{equation}
+\eth_{\mbox{\tiny{bulk}}} \mc{F} \equiv m^\mu \mathscr{D}_\mu \mc{F} = m^\mu \LP \D_\mu - b B_\mu - s \omega_\mu \RP \mc{F}
+\end{equation}
+which we observe has incremented boost weight and spin $(b, s+1)$. Contracting against the conjugate frame element gives similarly \begin{equation}
+\bar{\eth}_{\mbox{\tiny{bulk}}} \mc{F} \equiv \bar{m}^\mu \mathscr{D}_\mu \mc{F} = \bar{m}^\mu \LP \D_\mu - b B_\mu - s \omega_\mu \RP \mc{F}
+\end{equation}
+with weights $(b, s-1)$. We can rephrase these correction terms by explicitly writing them out in terms of the spin coefficients. The boost correction term is \begin{equation}
+\begin{aligned}
+m^\mu B_\mu & \equiv - m^\mu n_\nu \nabla_\mu \ell^\nu \\
+& = - n \cdot \nabla_m \ell \\
+& = - e_2 \cdot \nabla_{e_3} e_1 \\
+& = - \gamma_{123}
+\end{aligned}
+\end{equation}
+while the spin correction term is \begin{equation}
+\begin{aligned}
+m^\mu \omega_\mu & = m^\mu \bar{m}_\nu \nabla_\mu m^\nu \\
+& = \bar{m} \cdot \nabla_m m \\
+& = \gamma_{343}
+\end{aligned}
+\end{equation}
+\cite{Geiller:2024bgf} who gives particular names to the combinations \begin{equation}
+\alpha \equiv \frac{\gamma_{124} - \gamma_{344}}{2} \quad \beta \equiv \frac{\gamma_{123} - \gamma_{343}}{2}.
+\end{equation}
+with conjugatation implemented by swapping indices $3 \leftrightarrow 4$ \begin{equation}
+\implies \bar{\alpha} = \frac{\gamma_{123} - \gamma_{433}}{2} \quad \bar{\beta} = \frac{\gamma_{124} - \gamma_{434}}{2}.
+\end{equation}
+Applying the metric compatibility condition $\gamma_{ijk} = - \gamma_{jik}$ as needed, we can therefore rewrite our correction terms as \begin{equation}
+m^\mu B_\mu = - (\bar{\alpha} + \beta), \quad m^\mu \omega_\mu = \bar{\alpha} - \beta
+\end{equation}
+and the GHP derivative as \begin{equation}
+\begin{aligned}
+\eth_{\mbox{\tiny{bulk}}} \mc{F} & = \LP m^\mu \D_\mu + (\bar{\alpha} + \beta) b - s (\bar{\alpha} - \beta ) \RP \mc{F} \\
+& = \LP m^\mu \D_\mu + (b + s) \beta + (b - s) \bar{\alpha} \RP \mc{F}.
+\end{aligned}
+\end{equation}
 
 
 \bibliography{bibfile}
