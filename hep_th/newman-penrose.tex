@@ -185,6 +185,44 @@ and the GHP derivative as \begin{equation}
 \end{equation}
 
 
+
+\section{Differentiation at Null Infinity}
+Now suppose our scalar is well-behaved near future null infinity $\mc{I}^+$. Suppose in particular that, in Bondi coordinates $(u, r, x)$, the scalar remains decays at least polynomially at large $r$ for $(u,x)$ fixed, with leading-order behavior \begin{equation}
+\mc{F}(u, r, x) = r^{-k} f(u, x) + \mc{O} \LP r^{-k-1} \RP, \quad k \in \Z_{\geq 0}
+\end{equation}
+and first derivative \begin{equation}
+\D_r \mc{F}(u, r, x) = -k r^{-k-1} f(u,x) + \mc{O} \LP r^{-k-2} \RP.
+\end{equation}
+As worked out in \cite{Geiller:2024bgf}, after all of the adjustments made above the vector $m$ can be expanded in the Bondi coordinate basis  as \begin{equation}
+m = m^r \D_r + m^a \D_a \quad (m^u = 0)
+\end{equation}
+where $x = (x^a)$ are the angular coordinates along $S^2$ at fixed $(u,r)$ and where we can expand in powers of $r$ as \begin{equation}
+\begin{aligned}
+m^r(u, r, x) & = \sum_{n=1}^\infty \frac{m^{r(n)}(u, x)}{r^n} =  \frac{m^{r(1)}}{r} + \mc{O} \LP \frac{1}{r^2} \RP, \\
+m^a(u, r, x) & = \sum_{n=1}^\infty \frac{m^{a(n)}(u, x)}{r^n} =  \frac{m^{a(1)}}{r} + \mc{O} \LP \frac{1}{r^2} \RP
+\end{aligned}
+\end{equation}
+where in particular the leading term in the angular frame $m^a$ is \begin{equation}
+m^{a(1)} = \sqrt{\frac{q_{\theta \theta}}{2q}} \LP \frac{\sqrt{q} + i q_{\theta \phi}}{q_{\theta \theta}} \delta_\theta^a - i \delta^a_\phi \RP
+\end{equation}
+where $q$ is the leading transverse metric at large $r$. In terms of these we can compute the bulk GHP derivative \begin{equation}
+\begin{aligned}
+\eth_{\mbox{\tiny{bulk}}} \mc{F} & = \LP m^\mu \D_\mu + (b+s) \beta + (b-s) \bar{\alpha} \RP \mc{F} \\
+& =  \LP m^r \D_r + m^a \D_a + (b+s) \beta + (b-s) \bar{\alpha} \RP \LP r^{-k} f(u, x) + \mc{O} \LP r^{-k-1} \RP \RP \\
+& = r^{-k-1} \LP m^{a(1)} \D_a + 2 s \beta \RP f + \mc{O} \LP r^{-k-2} \RP
+\end{aligned}
+\end{equation}
+where we have borrow from \cite{Geiller:2024bgf} the fact that \begin{equation}
+\alpha, \bar{\alpha}, \beta, \bar{\beta} \in \mc{O} \LP r^{-1} \RP
+\end{equation}
+with leading coefficients \begin{equation}
+\beta^{(1)} = - \bar{\alpha}^{(1)}.
+\end{equation}
+
+
+
+
+
 \bibliography{bibfile}
 \bibliographystyle{utphys}
 
