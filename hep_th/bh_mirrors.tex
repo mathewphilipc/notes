@@ -97,7 +97,60 @@ P_{\mbox{\tiny{fail}}} < 2^c
 as \cite{Hayden:2007cs} writes. In practice, this means that if Bob reads the first $n + c$ bits of radiation, he can correctly decode Alice's message with probability decaying like $2^{-s}$.
 
 
-
+\subsection{A Simulation}
+To illustrate the above, we set $n = 4$ and $n= 24 \implies n - k = 20$. Using Python's `random` library, we initialize \begin{equation}
+A = (0110)
+\end{equation}
+and \begin{equation}
+B = (00111000100001111001).
+\end{equation}
+So when Alice throws in her 4-bit private diary, the state of the black hole is initially \begin{equation}
+A \oplus B = (011000111000100001111001).
+\end{equation}
+Now we choose a an automorphism $F: \Z_2^n \to \Z_2^n$. In fact we don't need to worry about the complete action of $F$, just the values $F(A' \oplus B)$ for arbitrary $A' \in Z_2^4$. Indeed, worrying about the complete action would be very difficult, as there are $(2^n)!$ such bijections, so writing down a generic one drawn uniformly at random would require specifying \begin{equation}
+\log_2 \LP (2^n)! \RP \approx 2^n \log_2 (2^n) = n 2^n
+\end{equation}
+bits. For our randomly chosen $F$, all values of $F(A' \oplus B)$ are stored in Table \ref{tab:classical-randomizer}. The true value $F(A \oplus B)$ is highlighted. 
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}c | c@{}}
+%\toprule
+$A'$ & $F(A' \oplus B)$ \\ \hline
+%\midrule
+$(0000)$ & $(110001000010100000001001)$ \\
+$(0001)$ & $(001010000111110000000100)$ \\
+$(0010)$ & $(100111011001001110010011)$ \\
+$(0011)$ & $(010000010101000110101101)$ \\
+$(0100)$ & $(000100101110111010101110)$ \\
+$(0101)$ & $(111001101010101000011111)$ \\ \hline
+$(0110)$ & $(100000011100010011001011)$ \\ \hline
+$(0111)$ & $(001110110001111000011000)$ \\
+$(1000)$ & $(000010001100100011001010)$ \\
+$(1001)$ & $(010001010110111110010110)$ \\
+$(1010)$ & $(001000101101011001111111)$ \\
+$(1011)$ & $(011101111011100111110001)$ \\
+$(1100)$ & $(100011011011011111101001)$ \\
+$(1101)$ & $(011111100101100101101110)$ \\
+$(1110)$ & $(011001010010101000001000)$ \\
+$(1111)$ & $(011100011001001010101101)$ \\
+%\bottomrule
+\end{tabular}
+\label{tab:classical-randomizer}
+\end{table}
+In our toy model, Bob will read the contents of the radiation \begin{equation}
+F(A \oplus B) = (100000011100010011001011)
+\end{equation}
+one bit at a time (WLOG, from left to right). At step $s$, he will have access to the first $s$ binary digits of $C$, and will find $A_{\mbox{\tiny{guess}}}$ such that $F(A_{\mbox{\tiny{guess}}} \oplus B)$ agrees with these first $s$ digits. By construction there will always exist such a guess, but early on there will typically be many such guesses. We can work concretely and find at each step: \begin{enumerate}
+\setcounter{enumi}{-1}
+\item Bob sees $()$, which matches all 16 output strings.
+\item Bob sees $(1)$, which matches 5 output strings.
+\item Bob sees $(10)$, which matches 3 output strings.
+\item Bob sees $(100)$, which matches 3 output strings. 
+\item Bob sees $(1000)$, which matches 2 output strings. 
+\item Bob sees $(10000)$, which matches 1 output string. 
+\end{enumerate}
+As expected, out of $2^k$ possible values of $A'$, and after revealing the first $s$ bits of the true value of $F(A \oplus B)$, the number of matching guesses $A'$ decays like $2^{k - s}$.
 
 \bibliography{bibfile}
 \bibliographystyle{utphys}
