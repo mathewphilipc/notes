@@ -152,6 +152,97 @@ one bit at a time (WLOG, from left to right). At step $s$, he will have access t
 \end{enumerate}
 As expected, out of $2^k$ possible values of $A'$, and after revealing the first $s$ bits of the true value of $F(A \oplus B)$, the number of matching guesses $A'$ decays like $2^{k - s}$.
 
+
+
+\section{A Quantum Randomizer}
+Now we assume Alice's information storage system is not $\Z_2^n$, but a Hilbert space $M$ of dimension $|M| = 2^n$ with some preferred factorization into single-qubit parts, or oequivalently a preferred identification with $( \C^2 )^n$. We also assume that Alice's system is maximally entangled with some canonically isomorphic reference system system $N$ belonging to a third party named Charlie. Their joint state is therefore \begin{equation}
+\KET{\Psi}_{MN} = \frac{1}{\sqrt{|M|}} \sum_{a = 1}^{|M|} \KET{a}_M \otimes \KET{a}_N \in \mc{H}_M \otimes \mc{H}_N \simeq \LP \mc{H}_M \RP^2
+\end{equation}
+Notice that this maximal entanglement condition fixes $\KET{\Psi}_{MN}$ up to independent unitary equivalence along either factor, or equivalently fixes every basis-independent property of $\KET{\Psi}_{MN}$. Tracing out either factor gives a maximally impure state in the remaining factor factor. \begin{equation}
+\begin{aligned}
+\rho_M & = \mbox{Tr}_N \LP \KET{\Psi}_{MN} \BRA{\Psi}_{MN} \RP = \frac{\mathbf{1}_M}{|M|} , \\
+\rho_N & = \mbox{Tr}_M \LP \KET{\Psi}_{MN} \BRA{\Psi}_{MN} \RP = \frac{\mathbf{1}_N}{|M|} .
+\end{aligned}
+\end{equation}
+It is clear in the classical case what it means for Bob to ``know" Alice's state, but here things are somewhat more subtle. We will ask whether Bob can access some factor of the state he has access to, and with that factor can do anything  he could have done with direct access to Alice's state. The only basis-independent fact about Alice's state at the start of our experiment is that it is maximally entangled with Charlie's, so a more concrete task for Bob is to extract some factor state of the Hawking radiation (more soon on exactly how we model the Hawking radiation) which is maximally entangled with Charlie's state.
+
+We model Bob similarly. Classically we assumed he had some exact record of the state of the black hole; making this precise in quantum-mechanical language, we assume Bob has a state $E$ which is maximally entangled with the black hole state $B$. \begin{equation}
+\KET{\Psi}_{BE} = \frac{1}{|B|} \sum_{b=1}^{|B|} \KET{b}_B \otimes \KET{b}_E \in \mc{H}_B \otimes \mc{H}_E \simeq \LP \mc{H}_B \RP^2.
+\end{equation}
+Immediately after Alice throws her state into the black hole (but before scrambling has happened), our state is \begin{equation}
+\KET{\Psi}_{\mbox{\tiny{unscrambled}}} = \KET{\Psi}_{MN} \otimes \KET{\Psi}_{BE}.
+\end{equation}
+Observe that two of these spaces `live' inside of the black hole, namely Alice's diary state $M$ and the initial black hole state $B$. The maximally entangled `copies' $N$, $E$ live outside of the black hole. Since $M$ is maximally entangled with $N$, and $B$ with $E$, the entire interior data $MB$ is maximally entangled with the exterior $NE$. That the tensor product of two maximally entangled states is itself entangled is a general fact, and we can show it just by rearranging factors: \begin{equation}
+\begin{aligned}
+\KET{\Psi} \otimes \KET{\Psi'} & = \LP \frac{1}{D} \sum_a \KET{a} \otimes \KET{a} \RP \otimes \LP \frac{1}{D'} \sum_{a'} \KET{a'} \otimes \KET{a'} \RP \\
+& \simeq \frac{1}{DD'} \sum_{a, a'} \LP \KET{a} \otimes \KET{a'} \RP \otimes \LP \KET{a} \otimes \KET{a'} \RP
+\end{aligned}
+\end{equation}
+where $\simeq$ is the isomorphism under rearranging the order in which factor spaces appear in a tensor product.
+
+\cite{Hayden:2007cs} likes to write our factors in the slightly different order \begin{equation}
+\KET{\Psi}_{\mbox{\tiny{unscrambled}}} \in \mc{H}_E \otimes \underbrace{ \mc{H}_B \otimes \mc{H}_M}_{\mbox{interior}} \otimes \mc{H}_N.
+\end{equation}
+Next, we model the black hole as rapidly scrambling its internal state by application of a random unitary $\mc{U}$, sampled uniformly from the Haar measure. The resulting state is \begin{equation}
+\KET{\Psi}_{\mbox{\tiny{scrambled}}} = \LP \mathbf{1}_E \otimes \mc{U} \otimes \mathbf{1}_N \RP \KET{\Psi}_{\mbox{\tiny{unscrambled}}} \in \mc{H}_E \otimes \underbrace{ \mc{H}_B \otimes \mc{H}_M}_{\mbox{interior}} \otimes \mc{H}_N.
+\end{equation}
+Now on a slower time scale the black hole begins to emit radiation which Bob can access. We model this as a time-dependent decomposition of $\mc{H}_{BM}$ into a factor $\mc{H}_R$ which Bob can access and a factor $\mc{H}_{B'}$ which remains behind the event horizon. At regular intervals the cut shifts by one qubit; more quantitatively, after $s$ time steps the system $\mc{H}_R$ has $s$ qubits while $\mc{H}_{B'}$ has $n - s$, so that \begin{equation}
+\dim \LP \mc{H}_R \RP = 2^s, \quad \dim \LP \mc{H}_{B'} \RP = 2^{n-s}.
+\end{equation}
+We write this state as \begin{equation}
+\KET{\Psi}_{E R B' N} \in \mc{H}_E \otimes \mc{H}_R \otimes \mc{H}_{B'} \otimes \mc{H}_N
+\end{equation}
+though we emphasize that in our model the LHS is not changing over time; the only thing changing is the decomposition.
+
+
+Recall that each of our factor spaces $M,N,B,E$ was assumed to have a natural decomposition into subfactors isomorphic to $\C^2$, so that we need not make any additional choices in referring to constituent qubits. Here we are assume the decomposition of $\mc{H}_{BM}$ into $\mc{H}_R \otimes \mc{H}_{B'}$ passes through this decomposition. \cite{Hayden:2007cs} notes that, rather than assuming a fixed rule for factorization after applying a random unitary $V_B$, we can drop $B$ and assume a random factorization. The former is arguably more natural in terms of the semiclassical picture of black hole physics, so we'll stick with it.
+
+
+What does entanglement look like over the course of this radiative process? Immediately after scrambling, the BH interior has a subsystem perfectly entangled with Alice's reference system $N$.  After just a bit of radiation has escaped (that is, for $R$ small), $N$ is still quite strongly entangled with some subsystem of $B'$. On the other hand, for extremely large $R$, the remaining now-small interior $B'$ contains very little information, and is too small to be even moderately entangled with $N$. So Bob's system $RE$ (his initial record plus his gathered radiation) nearly purifies Alice's record $N$.
+
+In terms of density matrices, successive traces of the overall post-scrambling pure state $\Psi_{\mbox{\tiny{scrambled}}}^{E R B' N}$ gives \begin{equation}
+\begin{aligned}
+\rho^{B'N}_{\mbox{\tiny{scrambled}}} (\mc{U}) & = \mbox{Tr}_R \left[ \rho_{\mbox{\tiny{scrambled}}}^{R B' N} (\mc{U}) \right] \\
+& = \mbox{Tr}_R \left[ \mbox{Tr}_{E} \left[ \Psi_{\mbox{\tiny{scrambled}}}^{E R B' N} (\mc{U}) \right] \right]
+\end{aligned}
+\end{equation}
+where \begin{equation}
+\begin{aligned}
+\rho_{\mbox{\tiny{scrambled}}}^{R B' N}( \mc{U}) & = \LP U^\dagger \otimes \mathbf{1}_N \RP \rho_{\mbox{\tiny{unscrambled}}}^{B M N} \LP U \otimes \mathbf{1}_N \RP \\
+& = \LP U^\dagger \otimes \mathbf{1}_N \RP \mbox{Tr}_E \left[ \Psi_{\mbox{\tiny{unscrambled}}}^{E B M N} \right] \LP U \otimes \mathbf{1}_N \RP
+\end{aligned}
+\end{equation}
+and where we write $\Psi = \KET{\Psi} \BRA{\Psi}$ for density matrices which happen to be pure. We have (somehow? from standard results?) the estimate \begin{equation}
+\int d \mc{U} \left| \rho^{NB'}(\mc{U}) - \rho^N(\mc{U}) \otimes \rho^{B'}_{\mbox{\tiny{max}}} \right|_1^2 \leq \frac{|BMN|}{|R|^2} \mbox{Tr} \left[ \LP \rho^{BMN}_{\mbox{\tiny{unscrambled}}} \RP^2 \right]
+\end{equation}
+where \begin{equation}
+\rho^N_{\mbox{\tiny{scrambled}}} (\mc{U}) = \mbox{Tr}_{B'} \left[ \rho^{NB'} _{\mbox{\tiny{scrambled}}} (\mc{U}) \right]
+\end{equation}
+is the marginal density matrix on Alice's record and \begin{equation}
+\rho^{B'}_{\mbox{\tiny{max}}} = \frac{\mathbf{1}_{B'}}{|B'|}
+\end{equation}
+is the maximally impure mixed state on the remaining black hole interior. As usual, the Haar measure $d \mc{U}$ is unit-normalized, so that our integral is computing the typical (literally, the average w.r.r. the Haar measure) 1-distance between the actual marginal density operator for Alice's copy plus the remaining BH interior and a hypothetical totally disentangled one. If the bounding quantity on the RHS is small, we can conclude that the true value is approximately (typically) the hypothetical one. Indeed, we can compute the RHS exactly by noting \begin{equation}
+\begin{aligned}
+\rho^{BMN}_{\mbox{\tiny{unscrambled}}} & = \mbox{Tr}_E \left[ \Psi^{EBMN}_{\mbox{\tiny{unscrambled}}} \right] \\
+& = \mbox{Tr}_E \left[ \Psi^{EB}_{\mbox{\tiny{unscrambled}}} \otimes \Psi^{MN}_{\mbox{\tiny{unscrambled}}} \right] \\
+& = \mbox{Tr}_E \left[ \Psi^{EB}_{\mbox{\tiny{unscrambled}}} \right] \otimes \Psi^{MN}_{\mbox{\tiny{unscrambled}}} \\
+& = \frac{1_B}{|B|} \otimes \Psi^{MN}_{\mbox{\tiny{unscrambled}}} \\
+\implies \mbox{Tr} \left[ \LP \rho^{BMN}_{\mbox{\tiny{unscrambled}}} \RP^2 \right] & = \mbox{Tr} \left[ \frac{1_B}{|B|^2} \otimes \LP \Psi^{MN}_{\mbox{\tiny{unscrambled}}} \RP^2 \right] \\
+& = \frac{1}{|B|} \mbox{Tr} \left[ \LP \Psi^{MN}_{\mbox{\tiny{unscrambled}}} \RP^2 \right] \\
+& = \frac{1}{|B|} \mbox{Tr} \left[  \Psi^{MN}_{\mbox{\tiny{unscrambled}}}  \right] \\
+& = \frac{1}{|B|}.
+\end{aligned}
+\end{equation}
+We can therefore bound more specifically \begin{equation}
+\int d \mc{U} \left| \rho^{NB'}(\mc{U}) - \rho^N(\mc{U}) \otimes \rho^{B'}_{\mbox{\tiny{max}}} \right|_1^2 \leq \frac{|BMN|}{|R|^2} \frac{1}{|B|} = \frac{|M|^2}{|R|^2} = \frac{2^{2k}}{2^{2s}} \equiv 2^{-2c}, \quad s = k + c.
+\end{equation}
+So once $s = k + c$ qubits of radiation have moved from $B'$ to $R$ and are accessible to Bob, the typical $N B'$ state differs from the given product state with 1-norm bounded by $2^{-2c}$. This is a precipitously fast decay! Once the radiation contains even a few more qubits than Alice's initial state, the approximation becomes extremely good. In this approximation Alice's copy $N$ is approximately uncorrelated with the remaining BH interior $B'$, so its correlated state must live in the system $RE$ to which Bob has access. 
+
+
+
+
+
+
 \bibliography{bibfile}
 \bibliographystyle{utphys}
 
