@@ -73,6 +73,74 @@ We notice that these observables, which depend only on the intrinsic geometry of
 
 
 
+\section{Spatial Cuts of Null Surfaces}
+Let $M$ be a $(D = n+2)$-dimensional real manifold with mostly-plus metric $g$. Forgoing more subtle global questions of pseudo-Riemannian geometry, we think of future null infinity as the region of spacetime that future-directed null rays all eventually end up in if they don't, \textit{e.g.}, get trapped in a finite spatial region or hit a singularity or spacetime boundary at finite affine parameter value. In the usual conformal compactification story, future null infinity gives part of the conformal boundary of $M$. In general, it may have multiple connected component; this occurs, for example, for spacetimes as standard as maximally extended Schwarzschild. Given any connected component $\mc{I}^+$ of future null infinity, we call the boundary of its causal past\footnote{Here we use standard notation wherein $J^-(\mc{U})$ is the the topological closure of collection of all points in $M$ which can be reached by starting at a point in $\mc{U}$ and following a smooth past-directed trajectory.} $\D J^-(\mc{I}^+)$ the \textit{future event horizon} of $\mc{I}^+$. This formalizes the intuition that a horizon point should be an event from which light rays just barely cannot make it out to $\mc{I}^+$. For example, for the extended Schwarzschild solution whose Penrose diagram is shown in Figure \ref{fig:schwarzschild-penrose}, the standard $\mc{I}^+$ shown at the top-right has future event horizon consisting of the lines labeled Horizon and Parallel Antihorizon, plus the origin.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.6\textwidth]{extended_schwarzschild.pdf}
+    \caption{Penrose diagram of the maximally extended
+    Schwarzschild spacetime. Figure by \href{https://jila.colorado.edu/~ajsh/insidebh/penrose.html}
+    {Andrew J. S. Hamilton}.}
+    \label{fig:schwarzschild-penrose}
+\end{figure}
+
+Now consider a small upon region $\mc{U}$ bisected by the horizon $\mc{H} = \D J^-(\mc{I}^+)$ as the disjoint union \begin{equation}
+\mc{U} = \mc{U}^- \cup \LP \mc{U} \cap \mc{H} \RP \cup \mc{U}^+
+\end{equation}
+
+Now any point in $J^-(\mc{I}^+)$ very near to the horizon $\D J^-(\mc{I}^+)$ is the initial point of some future-directed null rays which run off to $\mc{I}^+$ and some that cross over $\mc{H}$ and exit $J^-(\mc{I}^+)$. On the other hand, starting from any point just on the other side of $\mc{H}$, by construction no future-directed null ray can ever re-enter $J^-(\mc{I}^+)$. By smoothness therefore\footnote{This is just a generalized version of the classic `tilting lightcone' picture of the Schwarzschild causal horizon.}, starting from a point exactly on $\mc{H}$ there must exist null rays which at least initially run tangent to $\mc{H}$. Geometrically, $\mc{H}$ is therefore a null surface, \textit{i.e.}, a codimension-1 submanifold of a Lorentzian manifold having at every point a null tangent direction, the latter therefore automatically also being the normal direction. The following comments on $\mc{H}$ will depend only on the fact that it is a null surface.
+
+Let $f: M \to \R$ be any smooth function having $\mc{H}$ as its zero locus. As $f$ is constant along $\mc{H}$, for any vector $v$ tangent to $\mc{H}$ we have along $\mc{H}$ \begin{equation}
+0 = v(f) = df(v) = g(k, v)
+\end{equation}
+where \begin{equation}
+k = g^{-1}(df, \cdot) \equiv (df)^\sharp \implies k^a = g^{ab} \D_b f = \nabla^a f
+\end{equation}
+is the metric dual of $df$. So $k$ is orthogonal to every vector tangent to $\Sigma$, or equivalently is normal to $\Sigma$. In the tangent space to $M$ at any particular point $p \in \mc{H}$, we then have \begin{equation}
+T_p \mc{H} \subset \{ \mbox{vectors orthogonal to $k_p$ at $p$}\} \subset T_p M
+\end{equation} 
+as an inclusion of vector spaces. On the other hand, the first and second spaces in this sequence both have dimension $D - 1$, so they must agree. \begin{equation}
+T_p \mc{H} = \{ \mbox{vectors orthogonal to $k_p$ at $p$}\} \subsetneq T_p M.
+\end{equation}
+Now fix any null $k'_p \in T_p \mc{H}$ (such a $k'_p$ is guaranteed to exist since $\mc{H}$ is a null surface) and complete it to an orthonormal basis. Then $k'_p$ is orthogonal to every vector in this basis, so by linearity $k'_p$ (just like $k_p$) is orthogonal to every vector in $T_p \mc{H}$. But this linear system has rank $D - 1$, hence 1-dimensional kernel, so $k_p,k'_p$ must be the same vector up to a scaling. We therefore conclude $k_p$ itself must be null \begin{equation}
+k'_p \propto k_p \implies g(k_p, k_p) = 0
+\end{equation}
+and tangent to $\mc{H}$ at $p$ \begin{equation}
+k_p \in T_p \mc{H}.
+\end{equation}
+Since $k'_p$ was only assumed to be null, WLOG we can take simply $k'_p = k_p$. It turns out that integral curves of $k$ further turn out to be geodesics. To see this, we first notice \begin{equation}
+\nabla_a k_b = \nabla_a \nabla_b f = \nabla_b k_a
+\end{equation}
+so that \begin{equation}
+(\nabla_k k)^a = k^b \nabla_b k^a = k^b \nabla^a k_b = \frac{1}{2} \nabla^a (k^b k_b)
+\end{equation}
+or without indices \begin{equation}
+\nabla_k k = \frac{1}{2} \LP \nabla (k^2) \RP^\sharp.
+\end{equation}
+What does this tell us? We can naturally define $k = (df)^\sharp$ everywhere rather than just along $\mc{H}$. This $k$ is some vector field whose values at point in $\mc{H}$ lie tangent to $\mc{H}$, so its integral curves that start at points in $\mc{H}$ stay in $\mc{H}$. $k^2$ vanishes uniformly on $\mc{H}$, but is generally nonzero elsewhere, so $(\nabla(k^2))^\sharp$ at points along $\mc{H}$ is normal to $\mc{H}$, hence proportionate to $k$ itself. \begin{equation}
+\nabla_k k \propto k \mbox{ at points in } \mc{H}.
+\end{equation}
+So as claimed, the integral curves of $k$ are null geodesics covering $\mc{H}$ up to parametrization. We call these integral curves the \textit{generators} of $\mc{H}$. At least locally, one can therefore cook up geometrically natural coordinates on $\mc{H}$ by parametrizing the collection of all integral curves, \textit{i.e.}, writing down a coordinate that tells which curve a point falls on, then letting the remaining coordinates describe where specifically in that integral curve the point happens to fall.\\
+\\
+\
+\textbf{Definition} A \textit{cut} of $\mc{H}$ is a smooth, spacelike cross section (that is, a submanifold of dimension $D-2$) of $\mc{H}$ which intersects every null generator exactly once, at least in the region of interest.\\
+\\
+\
+\textbf{Example} Consider flat Minkowski space in retarded coordinates \begin{equation}
+ds^2 = - du^2 - 2 du dr + r^2 d \Omega_{D-2}^2.
+\end{equation}
+The future light cone of the origin is a null surface corresponding to the coordinate constraints $u = 0, r > 0$. It has induced metric \begin{equation}
+ds^2_{\mbox{\tiny{ind}}} = r^2 d \Omega_{D - 2}^2.
+\end{equation}
+The null normal vectors here are $\D_r$, whose corresponding null generators are the surfaces of constant $\Omega_{D-2}$, which physically correspond to future-directed null geodesics starting at the spacetime origin. We have exactly one generator for each solid angle $\Omega_{D - 2}$, or equivalently for every point in $S^{D-2}$. A global cut is a spacelike surface of dimension $D - 2$ which crosses each generator exactly once. Since each generator corresponds to a point on $S^{D-2}$, and specifying a point within a single generator is equivalent to specifying its $r$ coordinate, a cut is equivalent to a smooth function $S^{D-2} \to \R_{> 0}$. The most obvious cuts are subsurfaces of fixed $r$, which are geometrically copies of $S^{D-2}$.
+
+More generally, write our spacetime coordinates as $(x^a)$ and our cut coordinates as $(x^A)$. Denote $n = D - 2$, so that cuts are $n$-dimensional. Let $S_0$ be some compact cut of $\mc{H}$ with coordinates $(x^A)$. Let $v$ be a real coordinate which smoothly and invertibly parametrizes cuts in an $\mc{H}$- neighborhood of $S_0$ with $S_0$ corresponding to $v = 0$, writing $S_v$ more generally for the cut at the particular value $v$. The coordinates $(x^A)$ on $S_0$ extend canonically to coordinates on $S_v$ by demanding that $x^A$ be constant along the null generators. Then by construction, varying $v$ with $x^A$ fixed means moving along one of the null generators, so $\ell \equiv \D_v$ is a null vector field having the generators as its integral curves. We write the induced metric on a cut $S$ as $(q_{AB})$ and its determinant as $q$. Then its area form is \begin{equation}
+dA = \varepsilon_S = \sqrt{q} d^n x \implies A[S] = \int_S d A.
+\end{equation}
+
+
+
 
 \bibliography{bibfile}
 \bibliographystyle{utphys}
