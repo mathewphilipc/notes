@@ -1,0 +1,82 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage{graphicx}           % Graphics package
+\usepackage{amsmath} 
+\usepackage{mathrsfs}
+\usepackage[colorlinks=true]{hyperref} 
+\usepackage{color}
+\usepackage{amsfonts}
+\usepackage[textheight=9in, textwidth=7.5in, letterpaper]{geometry}
+\usepackage[makeroom]{cancel}
+\usepackage{cite}
+\usepackage{sectsty}
+\usepackage{empheq}
+\usepackage{appendix}
+\usepackage{enumerate} 
+\usepackage{simpler-wick}
+\usepackage{amssymb}
+
+\sectionfont{\fontsize{12}{12}\selectfont}
+\subsectionfont{\fontsize{12}{12}\selectfont}
+
+\newcommand*\widefbox[1]{\fbox{\hspace{2em}#1\hspace{2em}}}
+\newcommand{\LP}{\left(}
+\newcommand{\RP}{\right)}
+\newcommand{\mc}[1]{\mathcal{#1}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\D}{\partial}
+\newcommand{\KET}[1]{\left| #1 \right\rangle }
+\newcommand{\BRA}[1]{\left\langle #1 \right| }
+\newcommand{\IP}[2]{\left\langle #1 \middle| #2 \right\rangle}
+\newcommand{\PA}[2]{\frac{\partial #1}{\partial #2}}
+
+
+
+%%%%%%%%%%%%%%%%---------------------MOST USEFUL COMMAND EVER---------------------%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\fixme}[1]{{\bf {\color{red}[#1]}}}
+\newcommand{\draftmode}{\usepackage[notref,notcite]{showkeys}}
+\providecommand*\showkeyslabelformat[1]{\normalfont\sffamily\footnotesize#1}
+
+%%%%%%%%%%%%%%%
+
+
+\setcounter{tocdepth}{4}
+\setcounter{secnumdepth}{4}
+
+\begin{document}
+
+\title{Black Hole Spin and Horizon Geometry}
+
+\author{Mathew Calkins}
+
+\date{\today}
+
+ 
+\maketitle
+
+\abstract{Very rough notes on black hole spin and horizon geometry.}
+
+\tableofcontents
+
+\setcounter{section}{-1}
+
+\section{Horizon Measurements}
+A Kerr black hole described in Boyer-Lindquist coordinates $(t, r, \theta, \phi)$ and in natural units $\hbar = c = 1$, with mass $M$ and angular momentum $J = aM$, has causal horizon at \begin{equation}
+r|_{\mbox{\tiny{Horizon}}} = R_+ \equiv GM + \sqrt{(GM)^2 - a^2}.
+\end{equation}
+If we preclude naked singularity, this gives the standard bound $|a| \leq GM$ as a reality condition on the location of the horizon. This horizon has area and corresponding entropy \begin{equation}
+A_H = 4 \pi (R_+^2 + a^2), \quad S_H = \frac{A_H}{4 G}.
+\end{equation}
+We notice that these observables, which depend only on the intrinsic geometry of the horizon, are insensitive to the sign of $J$ and $a$, unlike a generic observable that an observer in 3+1 might measure. In fact the entire horizon geometry (necessarily up to isometry) is independent of the direction of the black hole's angular momentum. However, it will turn out that a full entropy functional (that is, a map from intrinsic horizon geometries to entropies) will have sufficiently rich data to extract the angular momentum, at least in a sufficiently nice theory.
+
+
+
+
+\bibliography{bibfile}
+\bibliographystyle{utphys}
+
+\end{document}
+
+
