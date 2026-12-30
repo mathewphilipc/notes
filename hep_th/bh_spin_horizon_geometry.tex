@@ -142,6 +142,58 @@ dA = \varepsilon_S = \sqrt{q} d^n x \implies A[S] = \int_S d A.
 
 
 
+
+\section{Gaussian Null Coordinates}
+The above proceed gave a natural coordinate system for $\mc{H}$ (up to unimportant choices of how to parametrize each cut $S_v$). Now we use it to produce a coordinate system covering a $D$-dimensional neighborhood of $\mc{H}$. At every point $p \in S_v \subset \mc{H}$, $\ell$ is normal to $\mc{H}$, hence also to $S_v$. Freely take $\ell$ to be future-directed. At each such point we introduce a second vector $n$, defined uniquely by being null and normal to $S_v$, as well as obeying \begin{equation}
+g(\ell, n) = 1.
+\end{equation}
+Since we are in mostly-plus signature, this forces $n$ to be past-directed. So far this only defines $n$ at points $p \in \mc{H}$, but at any such $p$ there exists a unique geodesic passing through $p$ in the direction of $n$, with a unique affine parametrization such that $n$ is more precisely its velocity as it passes through $p$ (and less interestingly, such that the affine parameter vanishes on $\mc{H}$). We will denote by $r$ this affine parameter. Locally (though possibly not globally, depending on global questions of geodesic completeness which we won't dig into here), $r$ defines a spacetime coordinate on $M$ near $\mc{H}$. We can then extend the coordinates $(v, x^A)$ off of $\mc{H}$ by declaring them to be constant along these geodesics, which amounts to declaring \begin{equation}
+dr(\D_v) = dr(\D_A) = 0.
+\end{equation}
+Then given any local basis $(e_A)$ for $T_p S_v$, our full spacetime metric obeys by construction \begin{equation}
+g(\D_A, \D_B) = q_{AB}, \quad g(\ell, n) = 1
+\end{equation}
+with all other inner products vanishing. In components, \begin{equation}
+(g_{ab})|_{r=0} = \begin{bmatrix}
+0 & 1 & 0 \\
+1 & 0 & 0 \\
+0 & 0 & q_{AB}
+\end{bmatrix} \implies (g^{ab})_{r=0} = \begin{bmatrix}
+0 & 1 & 0 \\
+1 & 0 & 0 \\
+0 & 0 & q^{AB}
+\end{bmatrix}.
+\end{equation}
+We call these the $(v, r, x^A)$ \textit{Gaussian null coordinates} in a neighborhood of $\mc{H}$. Notice that, besides the spacetime geometry $(M,g)$ and the choice of null surface $\mc{H}$, these coordinates depend non-trivially on \begin{itemize}
+    \item the choice of initial cut $S_0 \subset \mc{H}$;
+    \item the choice of normalization for $\ell \in T \mc{H}$, which determines $v$ and the foliation by $S_v$'s; and 
+    \item the coordinates $(x^A)$ on $S_0$ (although this choice is a spectator and doesn't interact with the other choices).
+\end{itemize}
+Purely geometrically, there is an arguably canonical choice of some of the freedom in this second item. Given the initial cut $S_0 \subset \mc{H}$ and just the values of $\ell$ along $S_0$, demanding that $\partial_v = \ell$ everywhere and that $v$ be an affine parameter along the null generators (which we know are geodesics) fixes the normalization of $\ell$ at general $v$. Although this is geometrically natural, we will not assume this particular choice, as for extremal black holes the physically natural parametrization will turn out to be non-affine. We therefore keep this choice general.
+
+We also observe that the inner products at points on $\mc{H}$ \begin{equation}
+g_{rr} = g_{rA} = 0, \quad g_{vr} = 1
+\end{equation} 
+hold every for $r \neq 0$. To see this, we recall that coordinate-basis vector field commute and that $\D_r$ is the tangent to an affine geodesic. Then for $U \in \{ \D_r, \D_A, \D_v\}$ we have \begin{equation}
+\D_r g(U, n) = \nabla_n g(U, n) = g(\nabla_n U, n) = g(\nabla_U n, n) = \nabla_U \underbrace{g(n,n)}_{=0} = 0.
+\end{equation}
+So at more general values of $r$ we have \begin{equation}
+(g_{ab}) = \begin{bmatrix}
+g_{vv} & 1 & g_{vA} \\
+1 & 0 & 0 \\
+g_{vA} & 0 & g_{AB}
+\end{bmatrix}
+\end{equation}
+where the new corrections all decay as $\mc{O}(r)$ near $\mc{H}$. We name their leading behavior: \begin{equation}
+g_{vv} \approx - 2 r \kappa, \quad g_{vA} \approx r h_A, \quad g_{AB} \approx q_{AB} + r \lambda_{AB}.
+\end{equation}
+In equivalent notation, we have \begin{equation}
+ds^2 = 2 du dr - 2 r \kappa dv^2 + 2 r h_A dv dx^A + (q_{AB} + r \lambda_{AB}) dx^A dx^B + \mc{O} (r^2).
+\end{equation}
+
+
+
+
 \bibliography{bibfile}
 \bibliographystyle{utphys}
 
