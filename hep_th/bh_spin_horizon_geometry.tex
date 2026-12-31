@@ -194,6 +194,66 @@ ds^2 = 2 du dr - 2 r \kappa dv^2 + 2 r h_A dv dx^A + (q_{AB} + r \lambda_{AB}) d
 
 
 
+
+\section{Connection Coefficients}
+At any point along $\mc{H}$, write the transverse coordinate basis vectors as $e_A = \D_A$. By construction, varying $x^A$ with $v, r$ keeps an arbitrary point inside of $S_v$, so $e_A$ is tangent to $S_v$. Furthermore, since $\ell, n$ are normal to $S_v$, we have \begin{equation}
+g(e_A, \ell) = g(e_A, n) = 0.
+\end{equation}
+As before, we write the induced metric on $S_v$ as \begin{equation}
+q_{AB} = g(e_A, e_B).
+\end{equation}
+Any vector $v$ based at a point along $S_v$ (though pointing in a general direction) has decomposition \begin{equation}
+v = v^n n + v^\ell \ell + v^A e_A
+\end{equation}
+with coefficients we can then compute exactly. Taking the inner product of both sides against $n$ gives \begin{equation}
+v \cdot n = v^\ell.
+\end{equation}
+Taking the inner product against $\ell$ gives \begin{equation}
+v \cdot \ell = v^n.
+\end{equation}
+Finally, we similarly find \begin{equation}
+e_A \cdot v = v^B q_{AB} \implies v^A = q^{AB} g(e_B, v)
+\end{equation}
+So we have in general \begin{equation}
+v = q^{AB} g(e_B, v) e_A + g(v, \ell) n + g(v, n) \ell.
+\end{equation}
+We denote by $\nabla \simeq dx^a \otimes \nabla_a$ the Levi-Civita connection on $(M,g)$, and by $D \simeq dx^A \otimes \nabla_A$ the connection on $S_v$. The covariantly differentiated vector $\nabla_A \ell$ in particular has decomposition \begin{equation}
+\nabla_A \ell = q^{BC} \underbrace{g(e_B, \nabla_A \ell )}_{\equiv B_{AB}} e_C + \underbrace{g ( \nabla_A \ell, \ell )}_{\propto \nabla_A (\ell^2) = 0} n + \underbrace{g ( \nabla_A \ell, n )}_{\equiv \varpi_A } \ell = B_A^{ \ B} e_B + \varpi_A \ell.
+\end{equation}
+We have similarly \begin{equation}
+\nabla_A n = q^{BC} \underbrace{g(e_B, \nabla_A n)}_{\equiv C_{AB}} e_C + \underbrace{g(\nabla_A n, \ell)}_{= - \varpi_A} n + \underbrace{g(\nabla_A n, n)}_{=0} \ell = C_A^{ \ B} e_B - \varpi_A n.
+\end{equation}
+Denoting by $\hat{\Gamma}_{AB}^C$ the Christoffel symbols corresponding to $(q_{AB})$, the final set of coefficients come out to \begin{equation}
+\begin{aligned}
+\nabla_A e_B & = \underbrace{q^{CD} g(e_C, \nabla_A e_B)}_{=\hat{\Gamma}_{AB}^D} e_D + \underbrace{g(\nabla_A e_B, \ell)}_{=-B_{AB}} n + \underbrace{g(\nabla_A e_B, n)}_{=-C_{AB}} \ell \\
+& = \hat{\Gamma}^C_{AB} e_C - B_{AB} n - C_{AB} \ell.
+\end{aligned}
+\end{equation}
+It will be useful to note that, since our basis $(\ell, n, e_A)$ is the coordinate basis corresponding to $(v, r, x^A)$, the Christofell symbols $\Gamma_{ab}^c$ have symmetric lowered indices, implying \begin{equation}
+\nabla_A e_B = \nabla_B e_A
+\end{equation}
+and likewise for pairs of basis vectors other than $(e_A, e_B)$. This implies in particular that $B,C$ are both symmetric: \begin{equation}
+B_{AB} = B_{BA}, \quad C_{AB} = C_{BA}.
+\end{equation}
+These new coefficients $B, C$ have appealing geometric interpretations. For example, consider two null generators at nearby values of $x^A$. The distance between points along the two generators varies along their lengths as \begin{equation}
+\begin{aligned}
+\D_v q_{AB} & = \D_v g(e_A, e_B) \\
+& = \nabla_\ell g(e_A, e_B) \\
+& = g(\nabla_\ell e_A, e_B) + g(e_A, \nabla_\ell e_B) \\
+& = g(\nabla_A \ell, e_B) + g(e_A, \nabla_B \ell) \\
+& = 2 B_{AB}.
+\end{aligned}
+\end{equation}
+Since $n$ is the generator along $r$, we have similarly \begin{equation}
+C_{AB} = \frac{1}{2} \D_r q_{AB} |_{\mc{H}} = \frac{1}{2} \lambda_{AB}.
+\end{equation}
+
+
+
+
+
+
+
 \bibliography{bibfile}
 \bibliographystyle{utphys}
 
